@@ -1,4 +1,4 @@
-# EPMCDMETST-82093 — Test Plan (Docs-only)
+# EPMCDMETST-82093 — Test Plan
 
 **Jira:** https://jiraeu.epam.com/browse/EPMCDMETST-82093
 
@@ -76,6 +76,24 @@
 - **Steps:** Find footer text; inspect “Sign up” href.
 - **Expected:** Footer shows **“Don’t have an account? Sign up”** and “Sign up” points to `href="/signup"`.
 
+### Supplementary cases (behaviour added in `login.html`; wording is assumed, confirm against Jira)
+
+### TC-9: Toggle accessible state
+- **Steps:** Tab to the toggle; read its accessible name and `aria-pressed`; activate with Enter and Space.
+- **Expected:** Accessible name stays **“Show password”**; `aria-pressed` switches `false` ↔ `true`; input `type` switches `password` ↔ `text`.
+
+### TC-10: Client-side validation (UI only)
+- **Steps:** Submit empty; enter `abc` as email and submit; enter a valid email with empty password and submit; fix each field.
+- **Expected:**
+  - Empty email shows “Email is required.”; invalid email shows “Enter a valid email address.”; empty password shows “Password is required.”
+  - Invalid fields have `aria-invalid="true"` and `aria-describedby` pointing at the error; both are cleared once fixed.
+  - Submit is blocked and focus moves to the first invalid field.
+  - The server must still validate; the client regex is not authoritative.
+
+### TC-11: Password visibility reset
+- **Steps:** Show the password, submit, then navigate back (back/forward cache).
+- **Expected:** Input is `type=password` and `aria-pressed="false"`.
+
 ## 3. Accessibility Checklist (lightweight)
 - [ ] Each input has an associated `<label for>`.
 - [ ] Toggle control is reachable via keyboard and has an accessible name (e.g., `aria-label`).
@@ -95,3 +113,4 @@
 | AC-6 | TC-6 |
 | AC-7 | TC-7 |
 | AC-8 | TC-8 |
+| Supplementary (not AC-mapped) | TC-9, TC-10, TC-11 |
