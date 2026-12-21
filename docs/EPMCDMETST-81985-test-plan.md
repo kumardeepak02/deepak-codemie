@@ -1,4 +1,4 @@
-# EPMCDMETST-81985 — Test Plan (Docs-only)
+# EPMCDMETST-81985 — Test Plan
 
 Story: https://jiraeu.epam.com/browse/EPMCDMETST-81985
 
@@ -56,7 +56,7 @@ This change is UI/UX-only on a static login page. Testing focuses on:
 - **Maps to:** AC2
 - **Steps:**
   1. Inspect the email input element.
-- **Expected:** `autocomplete="username"` is present (or approved alternative).
+- **Expected:** `autocomplete="username"` is present (or an alternative such as `email`, approved by the TL).
 
 ### TC-AC2-02 — Password autocomplete attribute present
 - **Maps to:** AC2
@@ -75,14 +75,35 @@ This change is UI/UX-only on a static login page. Testing focuses on:
   - Storage contains only a boolean-like value under a non-sensitive key.
   - No password is stored.
 
+### TC-AC3-02 — Unchecking clears the stored preference
+- **Maps to:** AC3 (optional)
+- **Steps:**
+  1. Check “Remember me”, refresh, confirm it stays checked.
+  2. Uncheck it and refresh.
+- **Expected:** Checkbox is unchecked after refresh; `login.rememberMe` is `false`.
+
+### TC-AC3-03 — Page works with storage unavailable
+- **Maps to:** AC3 (optional)
+- **Steps:**
+  1. Block site data / use a mode where `localStorage` throws.
+  2. Open the page and toggle “Remember me”.
+- **Expected:** No console errors or broken UI; checkbox simply does not persist.
+
+### TC-A11Y-01 — Hint and label association
+- **Maps to:** AC1, accessibility
+- **Steps:**
+  1. Click each label (Email Address, Password) and confirm the matching input is focused.
+  2. With a screen reader (or the accessibility tree), focus the “Remember me” checkbox.
+- **Expected:** Labels focus their inputs; the checkbox exposes the hint via `aria-describedby`; hint text contrast meets WCAG AA.
+
 ### TC-SEC-01 — No password persisted
 - **Maps to:** DoD safety constraint
 - **Steps:**
   1. Enter a password in the password field.
   2. Toggle “Remember me”.
   3. Refresh.
-  4. Inspect Local Storage/Session Storage.
-- **Expected:** Password is not present in any storage.
+  4. Submit the form (Sign In), then inspect Local Storage/Session Storage.
+- **Expected:** Password is not present in any storage, both before and after submit.
 
 ## 7) Regression Considerations
 - Ensure no existing UI elements overlap due to helper hint.
@@ -94,6 +115,6 @@ This change is UI/UX-only on a static login page. Testing focuses on:
 ## 9) Traceability (AC ↔ Tests)
 | Acceptance Criteria | Test Cases |
 |---|---|
-| AC1 | TC-AC1-01 |
+| AC1 | TC-AC1-01, TC-A11Y-01 |
 | AC2 | TC-AC2-01, TC-AC2-02 |
-| AC3 (optional) | TC-AC3-01 |
+| AC3 (optional) | TC-AC3-01, TC-AC3-02, TC-AC3-03 |
