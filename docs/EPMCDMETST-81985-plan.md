@@ -1,4 +1,4 @@
-# EPMCDMETST-81985 — Implementation Plan (Docs-only)
+# EPMCDMETST-81985 — Implementation Plan
 
 Story: https://jiraeu.epam.com/browse/EPMCDMETST-81985
 
@@ -78,8 +78,8 @@ Enhance the existing static login page UI by:
 - Cadence: single async review on PR; follow-up comment for any scope adjustments.
 
 ## 9) Rollout / Rollback
-- Rollout: merge docs-only PR; subsequent implementation PR can follow same branch naming convention.
-- Rollback: revert the docs commit if needed (no runtime impact).
+- Rollout: merge plan + implementation (`login.html`, static page, client-side only).
+- Rollback: revert the PR; no backend or data impact.
 
 ## 10) Definition of Done (DoD) checklist
 - [ ] Peer reviewed and approved.
